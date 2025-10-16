@@ -71,8 +71,8 @@ app.post("/get-geocodes", async (req, res) => {
         const hashes = generateLocationHashes(coords.latitude, coords.longitude);
 
         res.json({
-            inputAddress: addressText,
-            coordinates: coords,
+            address: req.body,
+            geocode: coords,
             hashes,
         });
     } catch (error) {
